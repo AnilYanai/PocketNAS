@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketNAS — Personal NAS &amp; Watch Party</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">NAS</span>
+      <div>
+        <h1>PocketNAS</h1>
+        <p class="subtitle">Local Media Server &amp; Synced Watch Party</p>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <span id="connPill" class="pill pill-muted">Connecting…</span>
+      <span id="peerPill" class="pill pill-info">0 watching</span>
+      <span id="modePill" class="pill pill-muted">Host Only</span>
+      <button id="logoutBtn" class="btn btn-ghost hidden" type="button">Lock</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Invalid or Expired Room Token Gate -->
+    <section id="tokenErrorScreen" class="card gate-card hidden" aria-live="polite">
+      <h2>Invalid or Expired Room Link</h2>
+      <p>
+        This PocketNAS link is missing a valid room token or the host rotated the room link.
+        Ask the host for the updated URL or QR code.
+      </p>
+    </section>
+
+    <!-- Password / PIN Login Gate -->
+    <section id="loginScreen" class="card gate-card hidden" aria-live="polite">
+      <h2>Protected Room</h2>
+      <p>Enter the room PIN or password set by the host to browse files and join the watch party.</p>
+      <form id="loginForm" class="login-form">
+        <label class="sr-only" for="passwordInput">Room PIN or password</label>
+        <input
+          id="passwordInput"
+          type="password"
+          placeholder="Enter room PIN or password"
+          autocomplete="current-password"
+          required
+        >
+        <button class="btn btn-primary" type="submit">Unlock Room</button>
+      </form>
+      <p id="loginError" class="error-text hidden"></p>
+    </section>
+
+    <!-- Main NAS Explorer + Synced Video Player -->
+    <div id="appContent" class="workspace hidden">
+      <section class="card player-card">
+        <div class="section-header">
+          <div class="title-stack">
+            <h2>Watch Party Player</h2>
+            <span id="nowPlayingLabel" class="muted-text">No video selected</span>
+          </div>
+          <div class="player-actions">
+            <span id="driftLabel" class="drift-badge">Idle</span>
+            <button id="resyncBtn" class="btn btn-secondary" type="button" disabled>Re-sync</button>
+          </div>
+        </div>
+
+        <div class="video-shell">
+          <video id="videoPlayer" controls playsinline preload="metadata"></video>
+          <div id="playerPlaceholder" class="player-placeholder">
+            <p>Select a video from the file explorer to start watching together in sync.</p>
+          </div>
+          <div id="autoplayBanner" class="autoplay-banner hidden">
+            <p>Your browser paused autoplay until you tap to join live audio.</p>
+            <button id="joinPlaybackBtn" class="btn btn-primary" type="button">Tap to Join Live Playback</button>
+          </div>
+        </div>
+
+        <p id="controlNotice" class="control-notice">
+          Host Only: only the host controls playback.
+        </p>
+      </section>
+
+      <section class="card explorer-card">
+        <div class="section-header">
+          <h2>Shared Files</h2>
+          <div class="explorer-tools">
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Filter current folder…"
+              aria-label="Filter files"
+            >
+            <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Folder breadcrumbs"></nav>
+
+        <div id="fileList" class="file-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
